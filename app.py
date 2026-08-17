@@ -1,11 +1,16 @@
 """
 bot.py — Discord AI Self-Bot
-Główny plik bota. Uruchom: python bot.py
+Glowny plik bota. Uruchom: python bot.py
 """
 
 from __future__ import annotations
-import asyncio
 import sys
+import io
+# Wymuszenie UTF-8 na stdout (fix dla Windows cp1252)
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
+import asyncio
 import discord
 import config
 from modules import ai_chat, auto_responder, moderation, status as status_mod
@@ -355,13 +360,13 @@ async def handle_command(message: discord.Message, cmd_line: str):
 # ─── Main ─────────────────────────────────────────────────────────────────────
 def main():
     if not config.TOKEN:
-        print("❌ BŁĄD: Brak DISCORD_TOKEN w pliku .env!")
+        print("[ERROR] Brak DISCORD_TOKEN w pliku .env!")
         sys.exit(1)
     if not config.GROQ_KEY:
-        print("❌ BŁĄD: Brak GROQ_API_KEY w pliku .env!")
+        print("[ERROR] Brak GROQ_API_KEY w pliku .env!")
         sys.exit(1)
 
-    print("🚀 Uruchamianie Discord AI Self-Bot...")
+    print("[*] Uruchamianie Discord AI Self-Bot...")
     client.run(config.TOKEN, log_handler=None)
 
 

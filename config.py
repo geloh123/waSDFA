@@ -5,7 +5,8 @@ from dotenv import load_dotenv
 # Na Railway/Oracle/Bot-Hosting — NIE potrzebujesz pliku .env!
 # Zmienne ustawiasz w panelu danej platformy i są wstrzykiwane automatycznie.
 # Plik .env jest TYLKO do lokalnego uruchamiania i jest w .gitignore.
-load_dotenv()
+# override=True: .env zawsze wygrywa ze zmiennymi systemowymi Windows
+load_dotenv(override=True)
 
 # ─── Core ────────────────────────────────────────────────────────────────────
 TOKEN       = os.getenv("DISCORD_TOKEN", "")
